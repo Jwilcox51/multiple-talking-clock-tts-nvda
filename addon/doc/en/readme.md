@@ -1,6 +1,6 @@
 # Multiple Talking Clock TTS
 
-Version 0.7.0, by Johnathon Wilcox.
+Version 0.8.0, by Johnathon Wilcox.
 
 A prototype NVDA add-on collecting talking clock voices. Only the clock's own voice is included, not reviewers.
 
@@ -15,6 +15,7 @@ A prototype NVDA add-on collecting talking clock voices. Only the clock's own vo
 - **NVDA+Alt+L** — play the LifeMax digital talking atomic watch sample
 - **NVDA+Alt+6** — Five Senses talking atomic watch
 - **NVDA+Alt+T** — Timechant M109 talking watch (sample pending extraction)
+- **NVDA+Alt+A** — Talking atomic watch
 - **NVDA+Alt+V** — stop
 
 This plays recorded samples; it is not a full text-to-speech synthesizer yet.
@@ -23,4 +24,4 @@ This plays recorded samples; it is not a full text-to-speech synthesizer yet.
 
 Built with Muse from Meta (Angie), working with Johnathon Wilcox.
 GitHub collaboration has been requested; GitHub Copilot had not been used
-to build this add-on as of version 0.7.0.
+to build this add-on as of version 0.8.0.
