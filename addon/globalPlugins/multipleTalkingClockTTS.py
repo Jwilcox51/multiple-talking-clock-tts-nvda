@@ -1,0 +1,51 @@
+# Multiple Talking Clock TTS - NVDA global plugin prototype
+# Copyright (C) 2026 Johnathon Wilcox
+# Licensed under the GNU General Public License v2.0.
+import os
+import ctypes
+import ui
+from globalPluginHandler import GlobalPlugin
+from scriptHandler import script
+
+ADDON_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+SAMPLES = {
+    "cirbic": ("Cirbic talking button clock", os.path.join(ADDON_DIR, "samples", "cirbic.mp3")),
+}
+_ALIAS = "multipleTalkingClockSample"
+
+def _mci(command):
+    return ctypes.windll.winmm.mciSendStringW(command, None, 0, None)
+
+def _stop():
+    _mci(f"close {_ALIAS}")
+
+def _play_sample(key):
+    label, path = SAMPLES[key]
+    if not os.path.isfile(path):
+        ui.message(f"{label} sample is not included yet.")
+        return
+    _stop()
+    if _mci(f'open "{path}" type mpegvideo alias {_ALIAS}') != 0:
+        ui.message(f"Could not play the {label} sample.")
+        return
+    if _mci(f"play {_ALIAS}") != 0:
+        ui.message(f"Could not play the {label} sample.")
+        _stop()
+        return
+    ui.message(f"Playing {label}.")
+
+class GlobalPlugin(GlobalPlugin):
+    scriptCategory = "Multiple Talking Clock TTS"
+
+    @script(description="Play the Cirbic talking clock sample", gesture="kb:NVDA+alt+c")
+    def script_playCirbic(self, gesture):
+        _play_sample("cirbic")
+
+    @script(description="Stop the talking clock sample", gesture="kb:NVDA+alt+v")
+    def script_stopSample(self, gesture):
+        _stop()
+        ui.message("Talking clock sample stopped.")
+
+    def terminate(self):
+        _stop()
+        super().terminate()
