@@ -9,7 +9,7 @@ except Exception:
 
 class SynthDriver(SynthDriver):
     name = "multipleTalkingClockTTS"
-    description = ""Multiple Talking Clock TTS""
+    description = "Multiple Talking Clock TTS"
     supportedSettings = ()
     @classmethod
     def check(cls):
