@@ -11,6 +11,9 @@ ADDON_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = {
     "cirbic": ("Cirbic talking button clock", os.path.join(ADDON_DIR, "samples", "cirbic.mp3")),
     "reizen": ("Reizen talking atomic clock", os.path.join(ADDON_DIR, "samples", "reizen.mp3")),
+    "verbaliseMale": ("Verbalise keychain clock male voice", os.path.join(ADDON_DIR, "samples", "verbalise-male.mp3")),
+    "verbaliseFemale": ("Verbalise keychain clock female voice", os.path.join(ADDON_DIR, "samples", "verbalise-female.mp3")),
+    "fiveSenses": ("Five Senses keychain clock", os.path.join(ADDON_DIR, "samples", "five-senses.mp3")),
 }
 _ALIAS = "multipleTalkingClockSample"
 
@@ -45,6 +48,18 @@ class GlobalPlugin(GlobalPlugin):
     @script(description="Play the Reizen talking atomic clock sample", gesture="kb:NVDA+alt+r")
     def script_playReizen(self, gesture):
         _play_sample("reizen")
+
+    @script(description="Play the Verbalise keychain clock male voice", gesture="kb:NVDA+alt+m")
+    def script_playVerbaliseMale(self, gesture):
+        _play_sample("verbaliseMale")
+
+    @script(description="Play the Verbalise keychain clock female voice", gesture="kb:NVDA+alt+f")
+    def script_playVerbaliseFemale(self, gesture):
+        _play_sample("verbaliseFemale")
+
+    @script(description="Play the Five Senses keychain clock sample", gesture="kb:NVDA+alt+5")
+    def script_playFiveSenses(self, gesture):
+        _play_sample("fiveSenses")
 
     @script(description="Stop the talking clock sample", gesture="kb:NVDA+alt+v")
     def script_stopSample(self, gesture):
