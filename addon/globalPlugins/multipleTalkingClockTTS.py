@@ -14,6 +14,7 @@ SAMPLES = {
     "verbaliseMale": ("Verbalise keychain clock male voice", os.path.join(ADDON_DIR, "samples", "verbalise-male.mp3")),
     "verbaliseFemale": ("Verbalise keychain clock female voice", os.path.join(ADDON_DIR, "samples", "verbalise-female.mp3")),
     "fiveSenses": ("Five Senses keychain clock", os.path.join(ADDON_DIR, "samples", "five-senses.mp3")),
+    "utmostWatch": ("Utmost talking watch", os.path.join(ADDON_DIR, "samples", "utmost-watch.mp3")),
 }
 _ALIAS = "multipleTalkingClockSample"
 
@@ -60,6 +61,10 @@ class GlobalPlugin(GlobalPlugin):
     @script(description="Play the Five Senses keychain clock sample", gesture="kb:NVDA+alt+5")
     def script_playFiveSenses(self, gesture):
         _play_sample("fiveSenses")
+
+    @script(description="Play the Utmost talking watch sample", gesture="kb:NVDA+alt+u")
+    def script_playUtmostWatch(self, gesture):
+        _play_sample("utmostWatch")
 
     @script(description="Stop the talking clock sample", gesture="kb:NVDA+alt+v")
     def script_stopSample(self, gesture):
