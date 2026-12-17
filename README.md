@@ -6,7 +6,7 @@ voice is included, not the people reviewing them.
 Commands: NVDA+Alt+C Cirbic talking button clock, NVDA+Alt+R Reizen talking
 atomic clock, NVDA+Alt+M Verbalise male, NVDA+Alt+F Verbalise female,
 NVDA+Alt+5 Five Senses, NVDA+Alt+U Utmost talking watch,
-NVDA+Alt+V stop. Each clock or watch voice is kept
+NVDA+Alt+L LifeMax digital talking atomic watch, NVDA+Alt+V stop. Each clock or watch voice is kept
 separate with its own command.
 
 This plays recorded samples; it is not a full text-to-speech synthesizer yet.
