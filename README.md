@@ -15,4 +15,4 @@ This plays recorded samples; it is not a full text-to-speech synthesizer yet.
 
 Built with Muse from Meta (Angie), working with Johnathon Wilcox.
 GitHub collaboration has been requested; GitHub Copilot had not been used
-to build this add-on as of version 0.5.1.
+to build this add-on as of version 0.7.0.
