@@ -10,6 +10,7 @@ from scriptHandler import script
 ADDON_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 SAMPLES = {
     "cirbic": ("Cirbic talking button clock", os.path.join(ADDON_DIR, "samples", "cirbic.mp3")),
+    "reizen": ("Reizen talking atomic clock", os.path.join(ADDON_DIR, "samples", "reizen.mp3")),
 }
 _ALIAS = "multipleTalkingClockSample"
 
@@ -40,6 +41,10 @@ class GlobalPlugin(GlobalPlugin):
     @script(description="Play the Cirbic talking clock sample", gesture="kb:NVDA+alt+c")
     def script_playCirbic(self, gesture):
         _play_sample("cirbic")
+
+    @script(description="Play the Reizen talking atomic clock sample", gesture="kb:NVDA+alt+r")
+    def script_playReizen(self, gesture):
+        _play_sample("reizen")
 
     @script(description="Stop the talking clock sample", gesture="kb:NVDA+alt+v")
     def script_stopSample(self, gesture):
