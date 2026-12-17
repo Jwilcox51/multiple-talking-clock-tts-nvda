@@ -18,6 +18,7 @@ SAMPLES = {
     "lifemaxWatch": ("LifeMax digital talking atomic watch", os.path.join(ADDON_DIR, "samples", "lifemax-watch.mp3")),
     "fiveSensesWatch": ("Five Senses talking atomic watch", os.path.join(ADDON_DIR, "samples", "five-senses-watch.mp3")),
     "timechantWatch": ("Timechant M109 talking watch", os.path.join(ADDON_DIR, "samples", "timechant-watch.mp3")),
+    "atomicWatch": ("Talking atomic watch", os.path.join(ADDON_DIR, "samples", "atomic-watch.mp3")),
 }
 _ALIAS = "multipleTalkingClockSample"
 
@@ -80,6 +81,10 @@ class GlobalPlugin(GlobalPlugin):
     @script(description="Play the Timechant M109 talking watch sample", gesture="kb:NVDA+alt+t")
     def script_playTimechantWatch(self, gesture):
         _play_sample("timechantWatch")
+
+    @script(description="Play the talking atomic watch sample", gesture="kb:NVDA+alt+a")
+    def script_playAtomicWatch(self, gesture):
+        _play_sample("atomicWatch")
 
     @script(description="Stop the talking clock sample", gesture="kb:NVDA+alt+v")
     def script_stopSample(self, gesture):
